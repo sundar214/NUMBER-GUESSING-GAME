@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess Game</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .one{
+            color:rgb(6, 175, 6);
+        }
+        .two{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay">
+        <div class="welcome">
+           <h1 class="head">WELCOME TO THE GAME WORLD</h1>
+           <p class="des">A secret number is waiting.</p>
+           <p class="des">Guess wisely, score high, and test your luck.</p>
+           <h6>Click to Start</h6>
+        </div>
+    </div>
+ 
+    <div class="back">
+       <div class="game" id="game">
+        <svg class="move" xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"  viewBox="0 0 16 16" id="back" >
+          <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+        </svg>
+        <h1>Guess a number between 1 to 10</h1>
+        <input type="text" placeholder="Enter a number" id="box" value="">
+        <button onclick="check()">Check</button>
+        <h4 id="load">Loading...</h4>
+        <h4 id="score">Your Score:</h4>
+        <h4 id="out">RESULT...</h4>  
+       </div>
+    </div>
+
+    <footer id="foot">
+        <h2 class="tech">Technologies</h2>
+        <h2 class="contact">Connect with us</h2>
+        <div class="img">
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML"><img src="logo_1.jpg" alt="" class="tec" ></a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS"><img src="logo_2.jpg" alt="" class="tec" ></a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript"><img src="logo_3.jpg" alt="" class="tec"></a>
+          <a href="https://www.instagram.com/" title="Instagram"><img src="logo_5.jpg" alt="" class="tec"></a>
+          <a href="https://mail.google.com/mail/?view=cm&to=rsundar892@gmail.com&su=Guess%20Game%20Feedback" target="_blank" title="Email me"><img src="logo_6.jpg" alt="Email" class="tec"></a>
+          <a href="https://github.com/sundar214" title="GitHub"> <img src="logo_4.jpg" alt="" class="tec"></a>
+        </div>
+        <h3>© 2026 Created by Krish. All Rights Reserved.</h3>
+    </footer>
+
+    <script>
+        var n=Math.random()
+        var n1=Math.floor(n*10+1)
+        var s=10
+        var game=document.getElementById("game")
+        var inputvalue=document.getElementById("box")
+        var loading=document.getElementById("load")
+        var score=document.getElementById("score")
+        var outs=document.getElementById("out")
+        var inside=document.getElementById("overlay")
+        var foot=document.getElementById("foot")
+        var b=document.getElementById("back")
+
+        inside.addEventListener("click", function () {
+            inside.style.display = "none";
+            document.querySelector(".back").style.display = "flex";
+            game.style.display = "block";
+            foot.style.marginTop="0px";
+        });
+        b.addEventListener("click",function(){
+            inside.style.display="block";
+            document.querySelector(".back").style.display = "none";
+            game.style.display = "none";
+            foot.style.marginTop="110px";
+        })
+        function check(){
+            if(n1==Number(inputvalue.value))
+        {
+            loading.textContent="You are correct.";
+            score.textContent="Your Score:"+s;
+            loading.setAttribute("Class","one")
+            score.setAttribute("Class","one")
+            outs.textContent=("Hurry,You won!!!")
+            outs.setAttribute("class","one")
+        }
+        else
+        {
+            s=s-1
+            loading.textContent="You are wrong";
+            score.textContent="Your Score:"+s;
+            loading.setAttribute("Class","two")
+            score.setAttribute("Class","two")
+            outs.textContent=("Oops, Try again")
+            outs.setAttribute("class","two")
+        }
+        }
+    </script>
+</body>
+</html>

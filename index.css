@@ -1,0 +1,292 @@
+/* BASE STYLES - AS PROVIDED */
+body {
+    transition: background 0.8s ease-in-out;
+    background-color: lightskyblue;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    overflow-x: hidden; /* Prevents right-side horizontal scroll/void */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+.move {
+    float: left;
+    margin-left: 30px;
+    margin-top: 10px;
+    color: rgb(239, 145, 4);
+}
+
+.head {
+    text-align: center;
+    margin-top: 20px;
+    color: navy;
+    font-size: 25px;
+    margin-right: 50px;
+}
+
+.back {
+    background-image: linear-gradient(#fddb92 0%, #d1fdff 100%);
+    width: 100%;
+    height: 600px;
+    display: none;
+}
+
+.game {
+    background-image: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+    width: 600px;
+    height: 500px;
+    margin-left: 430px;
+    margin-top: 45px;
+    text-align: center;
+    align-items: flex-start;
+    justify-content: center;
+    backdrop-filter: blur(50px);
+    border: 2px solid wheat;
+    border-radius: 30px;
+    display: none;
+}
+
+h1 {
+    padding-top: 25px;
+    color: rgb(239, 145, 4);
+}
+
+.des {
+    color: navy;
+    font-size: 20px;
+    text-align: center;
+}
+
+h6 {
+    color: navy;
+    text-align: center;
+}
+
+input {
+    width: 350px;
+    height: 50px;
+    color: rgb(239, 145, 4);
+    display: block;
+    border: 1px solid black;
+    border-radius: 45px;
+    margin-left: 130px;
+    margin-top: 50px;
+    font-size: 20px;
+    text-align: center;
+    background-image: linear-gradient(#fddb92 0%, #d1fdff 100%);
+}
+
+::placeholder {
+    text-align: center;
+    font-size: 20px;
+}
+
+h4 {
+    font-size: 20px;
+    color: cadetblue;
+    transition: 1s ease;
+}
+
+button {
+    width: 150px;
+    height: 70px;
+    font-size: 15px;
+    background-image: linear-gradient(to top, #fddb92 0%, #d1fdff 100%);
+    border: 2px solid black;
+    border-radius: 40px;
+    margin-top: 50px;
+}
+
+.welcome {
+    width: 600px;
+    height: 250px;
+    border: 5px solid navy;
+    border-radius: 30px;
+    align-items: center;
+    margin-left: 430px;
+    margin-top: 110px
+}
+
+.welcome:hover {
+    border: 5px solid rgb(0, 0, 0);
+    transition: 0.5s ease-in-out;
+}
+
+footer {
+    margin-top: auto; /* Pushes footer to bottom without gap */
+    width: 100%;
+    height: auto; /* Changed from 247px to prevent bottom overflow/gap */
+    min-height: 247px;
+    border-top: 3px solid navy;
+    background-color: white;
+    opacity: 0.8;
+    padding-bottom: 20px;
+}
+
+h3 {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.tech {
+    float: left;
+    margin-left: 180px;
+}
+
+.contact {
+    float: right;
+    margin-right: 180px;
+}
+
+.img {
+    display: flex;
+    align-items: center;
+    margin-top: 90px;
+    text-align: center;
+    justify-content: center;
+}
+
+.tec {
+    width: 120px;
+    height: 120px;
+    border-radius: 40px;
+    margin-left: 80px;
+    transition: transform 1.5s ease;
+}
+
+.tec:hover {
+    transform: scale(1.2);
+}
+
+/* ============================================================
+   UPDATED MEDIA QUERIES (FIXES RIGHT-SIDE & BOTTOM GAPS)
+   ============================================================ */
+
+/* Large Screens - Centering Fix */
+@media (min-width: 1201px) {
+    .game, .welcome {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Laptops (Centering and Width management) */
+@media (max-width: 1200px) {
+    .game, .welcome {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 600px;
+    }
+    .tech { margin-left: 10%; }
+    .contact { margin-right: 10%; }
+}
+
+/* Tablets (Removing float gaps and right-side overflow) */
+@media (max-width: 768px) {
+    .game, .welcome {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        height: auto;
+        padding-bottom: 30px;
+    }
+
+    .head {
+        margin-right: 0;
+        padding: 0 20px;
+    }
+
+    input {
+        margin-left: auto;
+        margin-right: auto;
+        width: 80%;
+    }
+
+    footer {
+        height: auto;
+    }
+
+    .tech, .contact {
+        float: none;
+        margin: 20px 0;
+        text-align: center;
+    }
+
+    .img {
+        margin-top: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .tec {
+        margin-left: 0;
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* Mobile (Fixes all "Void" spaces and aligns everything to fit) */
+@media (max-width: 480px) {
+    .move {
+        float: none;
+        text-align: center;
+        margin-left: 0;
+        display: block;
+    }
+
+    .head {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+
+    .game, .welcome {
+        width: 95%; /* Fits perfectly without touching edges */
+        margin-top: 30px;
+    }
+
+    input {
+        width: 90%;
+        height: 45px;
+        font-size: 16px;
+        margin-top: 30px;
+    }
+
+    button {
+        width: 120px;
+        height: 60px;
+        margin-top: 30px;
+    }
+
+    .tec {
+        width: 70px;
+        height: 70px;
+    }
+
+    h3 {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    .back {
+        height: auto; /* Removes bottom void */
+        min-height: 500px;
+    }
+}
+
+/* Landscape / Short Screens Fix */
+@media (max-height: 600px) {
+    .back { height: auto; padding: 20px 0; }
+    .game, .welcome { margin-top: 10px; }
+}
